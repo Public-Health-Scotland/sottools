@@ -60,7 +60,7 @@ apply_publication_filters <- function(wh_tbl, pub_table) {
   if (pub_table == "completed") {
     wh_tbl <- wh_tbl |>
       dplyr::filter(attended_admitted_flag == "Y") |>
-      dplyr::mutate(date_lothian_small = date_of_wait_initial_start) |>
+      dplyr::mutate(date_lothian_small = date_of_removal_from_list) |>
       f_lothian_small_specs() |>
       dplyr::filter(!!fp_completed_nop() |
                !!fp_completed_ipdc())
